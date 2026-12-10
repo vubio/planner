@@ -58,3 +58,10 @@ test('short titles sit close to their boxes, while longer and project labels res
  assert.ok(positions.find(t=>t.id==='long').top<-39,'wrapped title needs more headroom');
  assert.ok(positions.find(t=>t.id==='project').top<-39,'project chip needs more headroom');
 });
+
+test('notes shortcut reserves title space on narrow tasks without affecting wide blocks',()=>{
+ const narrow={width:76,height:100,title:'Library Checkup'};
+ assert.equal(taskTitleMode(narrow),'vertical');
+ assert.equal(taskTitleMode({...narrow,hasNotes:true}),'compact');
+ assert.equal(taskTitleMode({...narrow,width:210,hasNotes:true}),'standard');
+});
