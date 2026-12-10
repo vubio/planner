@@ -1,8 +1,8 @@
 /** Gentle compact-title placement: nearby text, never detached callout cards. */
-export type TaskLabelRect={id:string,x:number,y:number,width:number,height:number,title:string,layout?:TaskTitleMode,hasProject?:boolean,checklistCount?:number;hasNotes?:boolean};
+export type TaskLabelRect={id:string,x:number,y:number,width:number,height:number,title:string,layout?:TaskTitleMode,hasProject?:boolean,checklistCount?:number};
 export type CompactTitlePosition={id:string,left:number,top:number};
 export type TaskTitleMode='standard'|'vertical'|'compact';
-export type TaskTitleFit={width:number,height:number,title:string,hasProject?:boolean,checklistCount?:number;hasNotes?:boolean};
+export type TaskTitleFit={width:number,height:number,title:string,hasProject?:boolean,checklistCount?:number};
 type Box={x:number,y:number,width:number,height:number};
 
 /** Put titles inside tall narrow blocks when their text can reasonably wrap.
@@ -10,7 +10,7 @@ type Box={x:number,y:number,width:number,height:number};
 export function taskTitleMode(task:TaskTitleFit):TaskTitleMode{
  if(task.width>=160)return 'standard';
  if(task.width<64)return 'compact';
- const charsPerLine=Math.max(1,Math.floor((task.width-16-(task.hasNotes?20:0))/7.1));
+ const charsPerLine=Math.max(1,Math.floor((task.width-16)/7.1));
  const lines=Math.max(1,Math.ceil(task.title.trim().length/charsPerLine));
  const needed=54+lines*17+(task.hasProject?22:0)+(task.checklistCount?26:0);
  return task.height>=needed?'vertical':'compact';
@@ -22,10 +22,10 @@ export function placeCompactTitles(tasks:TaskLabelRect[]):CompactTitlePosition[]
  const compact=tasks.filter(t=>t.layout?t.layout==='compact':t.width<160).sort((a,b)=>a.y-b.y||a.x-b.x||a.id.localeCompare(b.id));
  const used:Box[]=[];
  return compact.map(t=>{
-  const labelWidth=Math.min(194,Math.max(120,t.title.length*7.3+16+(t.hasNotes?20:0)));
+  const labelWidth=Math.min(194,Math.max(120,t.title.length*7.3+16));
   // The title, time and box should read as one item. Most titles occupy one
   // line, so reserving a fixed two-line label height leaves needless space.
-  const titleLines=Math.min(2,Math.max(1,Math.ceil(t.title.trim().length*6.8/(labelWidth-10-(t.hasNotes?20:0)))));
+  const titleLines=Math.min(2,Math.max(1,Math.ceil(t.title.trim().length*6.8/(labelWidth-10))));
   const labelHeight=37+(titleLines-1)*16+(t.hasProject?21:0)+(t.checklistCount?9:0);
   const closeAbove=-labelHeight-2,closeBelow=t.height+3;
   // Only small, predictable nudges. Some overlap is intentional in dense areas.

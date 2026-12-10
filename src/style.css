@@ -146,7 +146,7 @@ main>header h1{margin:4px 0}
 .task.failed .endmark{font-weight:800}
 .task.blocked{opacity:.32}
 .labeled-grid-line{border-left:1px solid #8fae9a;z-index:1}
-.connections .edge-selected{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 3px #284c3e);stroke-width:5;stroke-dasharray:7 3;animation:selected-edge-dash .7s linear infinite}
+.connections .edge-selected{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 3px #284c3e);stroke-width:3;stroke-dasharray:7 3;animation:selected-edge-dash .7s linear infinite}
 @keyframes selected-edge-dash{to{stroke-dashoffset:-10}}
 
 /* Task-bound tags travel with the task and can be edited independently. */
@@ -715,17 +715,19 @@ body:has(.app.focus-mode) .drive-sync-launcher::before{content:none}
 .canvas-tools .undo-tool{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;padding:5px 7px;font-size:11px}
 .canvas-tools .undo-tool:disabled{opacity:.4;cursor:not-allowed}
 
-/* A note marker follows the title in every label layout. Only the inline text
-   itself (not the full title row) initiates a rename. */
+/* Only the inline title text initiates a rename. */
 .task-title-row{display:flex;align-items:flex-start;gap:4px;min-width:0;padding-right:16px}
 .task-title-row>strong{flex:0 1 auto;min-width:0;max-width:100%}
 .task-title-click{display:inline;overflow-wrap:anywhere}
 .task.compact .task-title-row,.task.vertical .task-title-row{padding-right:0}
 .task.compact .task-content{cursor:grab}
-.task-notes-trigger{flex:0 0 16px;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:1px;border:1px solid currentColor;border-radius:3px;background:#ffffffe0;color:inherit;cursor:pointer;touch-action:manipulation}
+.task-notes-trigger{position:absolute;top:5px;right:25px;z-index:12;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:1px;border:1px solid currentColor;border-radius:3px;background:#ffffffe0;color:inherit;cursor:pointer;touch-action:manipulation}
 .task-notes-trigger:hover,.task-notes-trigger:focus-visible{background:#fff;box-shadow:0 0 0 1px currentColor}
 .task .task-notes,.task .task-time-text,.task .task-time-outside{color:inherit}
-/* Short project tasks may clip their second text row; keep the notes affordance
-   visible at the top alongside the status action instead. */
-.task.has-project:not(.compact):not(.vertical) .task-notes-trigger{position:absolute;top:5px;right:25px;z-index:7}
-.task.has-project:not(.compact):not(.vertical):has(.task-notes-trigger) .task-meta{padding-right:40px}
+/* Anchor the document mark to the block, never the floating title.
+   Compact blocks have their status action just outside the right edge. */
+.task.compact .task-notes-trigger{right:1px}
+.task:not(.compact):not(.vertical):has(>.task-notes-trigger) .task-title-row{padding-right:36px}
+.task:not(.compact):not(.vertical):has(>.task-notes-trigger) .task-meta{padding-right:36px}
+.task-notes-save-status{font-size:11px;color:#487a52;font-weight:650}
+.task-notes-save-status.error{color:#a13e37}

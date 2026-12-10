@@ -59,9 +59,9 @@ test('short titles sit close to their boxes, while longer and project labels res
  assert.ok(positions.find(t=>t.id==='project').top<-39,'project chip needs more headroom');
 });
 
-test('notes shortcut reserves title space on narrow tasks without affecting wide blocks',()=>{
- const narrow={width:76,height:100,title:'Library Checkup'};
- assert.equal(taskTitleMode(narrow),'vertical');
- assert.equal(taskTitleMode({...narrow,hasNotes:true}),'compact');
- assert.equal(taskTitleMode({...narrow,width:210,hasNotes:true}),'standard');
+test('a fixed notes marker does not change the placement of the task title',()=>{
+ const narrow={id:'notes',x:100,y:500,width:76,height:100,title:'Library Checkup'};
+ const withNotes={...narrow,hasNotes:true};
+ assert.equal(taskTitleMode(narrow),taskTitleMode(withNotes));
+ assert.deepEqual(placeCompactTitles([narrow]),placeCompactTitles([withNotes]));
 });
