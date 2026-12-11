@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validData,reaches,recordHTML,dateKey,nextTaskStatus,groupMovementIds,boundedGroupDragY,nudgeTaskSelection,verticalEdgeScrollSpeed,splitConnection,duplicateTaskSelection} from '../src/model.ts';
+import {validData,reaches,recordHTML,dateKey,nextTaskStatus,groupMovementIds,boundedGroupDragY,nudgeTaskSelection,verticalEdgeScrollSpeed,splitConnection,duplicateTaskSelection,badgeTagValid,badgeSelectionIds,setTaskBadge,badgeTextColor} from '../src/model.ts';
 const task={id:'a',title:'<script>alert(1)</script>',start:'2026-10-19T14:45',duration:15,prep:150,y:40,height:66,color:'#628875',project:'Test',priority:'High',status:'Planned',notes:'A & B',checklist:[{text:'<unsafe>',done:false}],floating:false};
 const data={tasks:[task],edges:[],questions:[],notes:'notes'};
 test('task groups persist in a valid saved planner without breaking older tasks',()=>{
@@ -198,4 +198,36 @@ test('keyboard nudges include grouped tasks and clamp a shared offset at the can
  assert.deepEqual(down.map(t=>t.y),[19,104,45]);
  assert.equal(nudgeTaskSelection(down,['a'],'ArrowDown',10,170,local),down);
  assert.equal(nudgeTaskSelection(tasks,['a'],'ArrowRight',10,170,local)[1].start,'2026-10-19T15:00');
+});
+
+test('custom priority badge applies to selected tasks only and restores individual priorities',()=>{
+ const tasks=[{...task,id:'a',priority:'1'},{...task,id:'b',priority:'4'},{...task,id:'c',priority:'3'}];
+ const chosen=badgeSelectionIds('a',['a','b']);
+ assert.deepEqual(chosen,['a','b']);
+ assert.deepEqual(badgeSelectionIds('c',['a','b']),['c']);
+ const tagged=setTaskBadge(tasks,chosen,{text:' Boss ',color:'#cc9933'});
+ assert.deepEqual(tagged[0].badgeTag,{text:'Boss',color:'#cc9933'});
+ assert.deepEqual(tagged[1].badgeTag,tagged[0].badgeTag);
+ assert.equal(tagged[2],tasks[2]);
+ assert.equal(validData({...data,tasks:tagged}),true);
+ assert.equal(validData({...data,tasks:JSON.parse(JSON.stringify(tagged))}),true);
+ const edited=setTaskBadge(tagged,chosen,{text:'Tentative',color:'#224477'});
+ assert.equal(edited[1].badgeTag.text,'Tentative');
+ assert.equal(edited[1].badgeTag.color,'#224477');
+ const restored=setTaskBadge(edited,chosen,null);
+ assert.deepEqual(restored.map(t=>t.priority),['1','4','3']);
+ assert.ok(restored.every(t=>!t.badgeTag));
+ const assigned=setTaskBadge(edited,chosen,null,'2');
+ assert.deepEqual(assigned.map(t=>t.priority),['2','2','3']);
+ assert.ok(assigned.every(t=>!t.badgeTag));
+});
+test('custom tag validation and readable text colors',()=>{
+ assert.equal(badgeTagValid({text:'A1',color:'#ffffff'}),true);
+ assert.equal(badgeTagValid({text:' ',color:'#ffffff'}),false);
+ assert.equal(badgeTagValid({text:'x',color:'bad'}),false);
+ assert.equal(validData({...data,tasks:[{...task,badgeTag:{text:'Boss',color:'bad'}}]}),false);
+ assert.equal(badgeTextColor('#ffffff'),'#202020');
+ assert.equal(badgeTextColor('#000000'),'#ffffff');
+ const html=recordHTML({...data,tasks:[{...task,badgeTag:{text:'<Boss>',color:'#ffffff'}}]},new Date('2026-10-19T00:00'));
+ assert.match(html,/&lt;Boss&gt;/);
 });

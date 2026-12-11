@@ -734,3 +734,15 @@ body:has(.app.focus-mode) .drive-sync-launcher::before{content:none}
 .task:not(.compact):not(.vertical):has(>.task-notes-trigger) .task-meta{padding-right:36px}
 .task-notes-save-status{font-size:11px;color:#487a52;font-weight:650}
 .task-notes-save-status.error{color:#a13e37}
+
+/* Optional custom label uses the existing priority badge anchor. */
+.priority-mark.custom-badge{white-space:nowrap;max-width:136px;min-width:20px}
+.priority-mark.custom-badge>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.badge-editor-hint{font-size:12px;color:#65766b;line-height:1.45;margin:0 0 14px}
+.badge-color-row{display:flex;align-items:center;gap:14px;margin:15px 0 10px}
+.badge-color-row label{display:flex;align-items:center;gap:8px;font-weight:650}
+.badge-color-row input[type=color]{width:42px;height:32px}
+.badge-preview{font-size:12px;font-weight:850;border-radius:5px;padding:4px 8px;overflow-wrap:anywhere;max-width:180px}
+.badge-swatches{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.badge-swatches button{padding:0;width:23px;height:23px;border:1px solid #0002;border-radius:5px}
+.badge-swatches button[aria-pressed=true]{outline:2px solid #34443b;outline-offset:2px}
