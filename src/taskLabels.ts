@@ -26,7 +26,7 @@ export function placeCompactTitles(tasks:TaskLabelRect[]):CompactTitlePosition[]
   // The title, time and box should read as one item. Most titles occupy one
   // line, so reserving a fixed two-line label height leaves needless space.
   const titleLines=Math.min(2,Math.max(1,Math.ceil(t.title.trim().length*6.8/(labelWidth-10))));
-  const labelHeight=37+(titleLines-1)*16+(t.hasProject?21:0)+(t.checklistCount?9:0);
+  const labelHeight=30+(titleLines-1)*15+(t.hasProject?21:0)+(t.checklistCount?9:0);
   const closeAbove=-labelHeight-2,closeBelow=t.height+3;
   // Only small, predictable nudges. Some overlap is intentional in dense areas.
   const candidates:[number,number,number][]=[

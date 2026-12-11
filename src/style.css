@@ -23,7 +23,7 @@ header p{font-size:14px;color:#5f7463}
 .day-grid{border-right-color:#d7e1d4}
 .task{border-width:1px;border-radius:4px;box-shadow:0 1px 3px #243e2d18}
 .task-content{padding:5px 8px}
-.task strong{font-size:14px;font-weight:800;line-height:1.25;color:inherit;text-shadow:0 1px #ffffff70}
+.task strong{font-size:14px;font-weight:800;line-height:1.08;color:inherit;text-shadow:0 1px #ffffff70}
 .task-meta{font-size:10px;font-weight:750;color:#2a4735;opacity:1;letter-spacing:.5px}
 .task small{font-size:11px;font-weight:700;color:inherit;margin-top:5px}
 .task.done{opacity:.29;filter:grayscale(1)}
@@ -279,9 +279,9 @@ main>header h1{margin:4px 0}
 /* Task titles occupy collision-tested floating cards when blocks are narrow or overlap.
    The main blocks remain fully interactive; labels have their own drag targets. */
 /* Keep compact labels as plain nearby text rather than separate-looking task cards. */
-.task.compact .task-content{position:absolute;bottom:auto;top:-39px;left:0;min-width:120px;max-width:194px;width:max-content;height:auto;padding:1px 3px;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:default;pointer-events:auto;overflow:visible}
+.task.compact .task-content{position:absolute;bottom:auto;top:-32px;left:0;min-width:120px;max-width:194px;width:max-content;height:auto;padding:1px 3px;background:transparent;border:0;border-radius:0;box-shadow:none;cursor:default;pointer-events:auto;overflow:visible}
 .task.compact .task-content:hover{background:transparent;box-shadow:none}
-.task.compact .task-content strong{font-size:13px;line-height:1.18;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;text-overflow:ellipsis;max-width:185px;text-shadow:0 1px 2px #fff,0 -1px 2px #fff}
+.task.compact .task-content strong{font-size:13px;line-height:1.08;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;text-overflow:ellipsis;max-width:185px;text-shadow:0 1px 2px #fff,0 -1px 2px #fff}
 .task.compact .task-content small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:185px;margin-top:3px;text-shadow:0 1px 2px #fff}
 .task.compact .task-tags{bottom:auto;top:calc(100% + 4px);left:0;right:auto;z-index:8}
 .task-title-click{cursor:text;border-radius:3px}
@@ -311,13 +311,13 @@ main>header h1{margin:4px 0}
 .task.compact .project-chip{font-size:10px;padding:2px 6px;box-shadow:none}
 
 /* Actionable checklist indicator on the canvas. */
-.task-time-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:2px;min-width:0}
-.task .task-time-row .task-time-text{display:inline;max-width:100%;font-size:11px;line-height:1.4;font-weight:750;margin:0;white-space:nowrap}
+.task-time-row{display:flex;align-items:flex-start;flex-wrap:wrap;gap:1px 6px;margin-top:-1px;min-width:0}
+.task .task-time-row .task-time-text{display:inline;max-width:100%;font-size:11px;line-height:1.05;font-weight:750;margin:0;white-space:nowrap}
 .task-checklist-trigger{display:inline-flex;align-items:center;gap:4px;flex-shrink:0;padding:4px 8px;border:1px solid #d6a958;border-radius:6px;background:#fff0bc;color:#6e4d0f;font-size:12px;font-weight:900;line-height:1.15;box-shadow:0 1px 4px #926a2035;cursor:pointer;touch-action:manipulation;white-space:nowrap}
 .task-checklist-trigger:hover,.task-checklist-trigger:focus-visible{background:#ffdf8a;border-color:#ad7e2e;box-shadow:0 1px 7px #90611f65}
 .task-checklist-trigger.checklist-complete{background:#dceede;border-color:#9bc8a1;color:#28603c;box-shadow:none}
-.task.compact .task-time-row{gap:4px;flex-wrap:wrap;margin-top:1px}
-.task.compact .task-time-row .task-time-text{font-size:10px;white-space:normal;overflow-wrap:anywhere}
+.task.compact .task-time-row{gap:1px 4px;flex-wrap:wrap;margin-top:-1px}
+.task.compact .task-time-row .task-time-text{font-size:10px;margin:0;white-space:normal;overflow-wrap:anywhere}
 .task.compact .task-checklist-trigger{font-size:10px;padding:2px 5px;gap:3px}
 .task.compact .task-checklist-trigger svg{width:12px;height:12px}
 

@@ -54,9 +54,9 @@ test('short titles sit close to their boxes, while longer and project labels res
  const longer={...task('long',700,500,76,58),title:'Cell isolation and sequencing quality control'};
  const project={...task('project',1050,500,76,58),title:'Screening Plan',hasProject:true};
  const positions=placeCompactTitles([basic,longer,project]);
- assert.equal(positions.find(t=>t.id==='short').top,-39,'single-line title should no longer reserve 58px above the box');
- assert.ok(positions.find(t=>t.id==='long').top<-39,'wrapped title needs more headroom');
- assert.ok(positions.find(t=>t.id==='project').top<-39,'project chip needs more headroom');
+ assert.equal(positions.find(t=>t.id==='short').top,-32,'single-line title should reserve only compact headroom');
+ assert.ok(positions.find(t=>t.id==='long').top<-32,'wrapped title needs more headroom');
+ assert.ok(positions.find(t=>t.id==='project').top<-32,'project chip needs more headroom');
 });
 
 test('a fixed notes marker does not change the placement of the task title',()=>{
