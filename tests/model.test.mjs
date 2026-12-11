@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validData,reaches,recordHTML,dateKey,nextTaskStatus,groupMovementIds,boundedGroupDragY,verticalEdgeScrollSpeed,splitConnection,duplicateTaskSelection} from '../src/model.ts';
+import {validData,reaches,recordHTML,dateKey,nextTaskStatus,groupMovementIds,boundedGroupDragY,nudgeTaskSelection,verticalEdgeScrollSpeed,splitConnection,duplicateTaskSelection} from '../src/model.ts';
 const task={id:'a',title:'<script>alert(1)</script>',start:'2026-10-19T14:45',duration:15,prep:150,y:40,height:66,color:'#628875',project:'Test',priority:'High',status:'Planned',notes:'A & B',checklist:[{text:'<unsafe>',done:false}],floating:false};
 const data={tasks:[task],edges:[],questions:[],notes:'notes'};
 test('task groups persist in a valid saved planner without breaking older tasks',()=>{
@@ -168,4 +168,34 @@ test('right-click on an unselected task duplicates only that task; single group 
  assert.equal(out.tags.length,0);
  assert.equal(out.tasks[2].title,grouped.title+' (copy)');
  assert.equal(validData({...data,tasks:out.tasks,edges:out.edges,tags:out.tags}),true);
+});
+
+test('keyboard arrows move single and multiple selected tasks by precise increments',()=>{
+ const local=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ const a={...task,start:'2026-10-19T23:45',y:40},b={...task,id:'b',start:'2026-10-20T01:00',y:120},c={...task,id:'c',y:200};
+ const tasks=[a,b,c];
+ const right=nudgeTaskSelection(tasks,['a','b'],'ArrowRight',-100,500,local);
+ assert.equal(right[0].start,'2026-10-20T00:00');
+ assert.equal(right[1].start,'2026-10-20T01:15');
+ assert.equal(right[2],c);
+ assert.equal(right[0].duration,a.duration);
+ assert.equal(right[0].prep,a.prep);
+ assert.deepEqual(nudgeTaskSelection(right,['a','b'],'ArrowLeft',-100,500,local),tasks);
+ const down=nudgeTaskSelection(tasks,['a'],'ArrowDown',-100,500,local);
+ assert.equal(down[0].y,52);
+ assert.equal(down[0].start,a.start);
+ assert.equal(down[1],b);
+ assert.deepEqual(nudgeTaskSelection(down,['a'],'ArrowUp',-100,500,local),tasks);
+ assert.equal(nudgeTaskSelection(tasks,[],'ArrowUp',-100,500,local),tasks);
+});
+test('keyboard nudges include grouped tasks and clamp a shared offset at the canvas bounds',()=>{
+ const local=d=>new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ const tasks=[{...task,groupId:'g',y:15},{...task,id:'b',groupId:'g',y:100},{...task,id:'c',y:45}];
+ const up=nudgeTaskSelection(tasks,['b'],'ArrowUp',10,170,local);
+ assert.deepEqual(up.map(t=>t.y),[10,95,45]);
+ assert.equal(nudgeTaskSelection(up,['b'],'ArrowUp',10,170,local),up);
+ const down=nudgeTaskSelection(tasks,['a'],'ArrowDown',10,170,local);
+ assert.deepEqual(down.map(t=>t.y),[19,104,45]);
+ assert.equal(nudgeTaskSelection(down,['a'],'ArrowDown',10,170,local),down);
+ assert.equal(nudgeTaskSelection(tasks,['a'],'ArrowRight',10,170,local)[1].start,'2026-10-19T15:00');
 });

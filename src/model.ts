@@ -60,6 +60,24 @@ export function boundedGroupDragY(tasks:readonly {id:string,y:number}[],movingId
  const topmost=Math.min(...positions);
  return Math.max(requestedDy,Math.min(canvasTopY,topmost)-topmost);
 }
+/** Move selected tasks and their group members by one keyboard step.
+ * Use one shared delta to retain spacing, durations, and graph connections. */
+export function nudgeTaskSelection<T extends {id:string,start:string,y:number,height:number,groupId?:string}>(
+ tasks:T[],selectedIds:string[],key:string,canvasTopY:number,canvasBottomY:number,formatDate:(date:Date)=>string
+):T[]{
+ const minutes=key==='ArrowLeft'?-15:key==='ArrowRight'?15:0;
+ const requestedDy=key==='ArrowUp'?-12:key==='ArrowDown'?12:0;
+ if(!minutes&&!requestedDy)return tasks;
+ const ids=new Set(groupMovementIds(tasks,selectedIds));
+ if(!ids.size)return tasks;
+ const bottommost=Math.max(...tasks.filter(t=>ids.has(t.id)).map(t=>t.y+t.height));
+ // Never push a group farther beyond a bound it already exceeds.
+ const dy=requestedDy?Math.min(Math.max(0,canvasBottomY-bottommost),boundedGroupDragY(tasks,ids,requestedDy,canvasTopY)):0;
+ if(!minutes&&!dy)return tasks;
+ return tasks.map(t=>ids.has(t.id)?{
+  ...t,start:minutes?formatDate(new Date(new Date(t.start).getTime()+minutes*60000)):t.start,y:t.y+dy
+ }:t);
+}
 /** Smoothly scroll the timeline when a dragged pointer approaches its upper or lower edge. */
 export function verticalEdgeScrollSpeed(pointerY:number,top:number,bottom:number,threshold=72,maxStep=19):number{
  if(pointerY<top+threshold)return -Math.min(maxStep,Math.max(0,(top+threshold-pointerY)/threshold*maxStep));
